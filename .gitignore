@@ -1,0 +1,17 @@
+# Secrets — NE JAMAIS committer le .env
+.env
+
+# Données médicales (RGPD + volume)
+data/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Tests / couverture
+.pytest_cache/
+.coverage
+htmlcov/

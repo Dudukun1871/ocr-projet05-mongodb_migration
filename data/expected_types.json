@@ -1,0 +1,17 @@
+{
+  "Name": "str",  
+  "Age": "int",
+  "Gender": "str",
+  "Blood Type": "str",
+  "Medical Condition": "str",
+  "Date of Admission": "date",
+  "Doctor": "str",
+  "Hospital": "str",
+  "Insurance Provider": "str",
+  "Billing Amount": "float",
+  "Room Number": "str",
+  "Admission Type": "str",
+  "Discharge Date": "date",
+  "Medication": "str",
+  "Test Results": "str"
+}

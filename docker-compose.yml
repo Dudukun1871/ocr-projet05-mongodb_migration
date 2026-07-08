@@ -1,0 +1,43 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_INITDB_ROOT_PASSWORD}
+    volumes:
+      - mongodb_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - app_network
+
+  migrator:
+    image: migrator-image
+    container_name: migrator
+    depends_on:
+      - mongodb
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data:ro
+      - ./src:/app/src:ro
+      - ./.env:/app/.env:ro
+      - ./main.py:/app/main.py:ro
+    environment:
+      MONGODB_INITDB_ROOT_USERNAME: ${MONGODB_INITDB_ROOT_USERNAME}
+      MONGODB_INITDB_ROOT_PASSWORD: ${MONGODB_INITDB_ROOT_PASSWORD}
+      MONGODB_HOST: ${MONGODB_HOST}
+      MONGODB_PORT: ${MONGODB_PORT}
+      MONGODB_DB: ${MONGODB_DB}
+      MONGODB_TEST_DB: ${MONGODB_TEST_DB}
+      COLLECTION_NAME: ${COLLECTION_NAME}
+    networks:
+      - app_network
+
+volumes:
+  mongodb_data:
+
+networks:
+  app_network:
+    driver: bridge

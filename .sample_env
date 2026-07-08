@@ -1,0 +1,12 @@
+# Identifiant et mot de passe administrateur
+MONGODB_INITDB_ROOT_USERNAME=<USER>
+MONGODB_INITDB_ROOT_PASSWORD=<PASSWORD>
+
+# Pour la connexion à MongoDB
+MONGODB_HOST=<localhost ou nom_du_conteneur>
+MONGODB_PORT=27017
+
+# Nommage
+MONGODB_DB=medical_data
+MONGODB_TEST_DB=medical_data_test
+COLLECTION_NAME=admissions
